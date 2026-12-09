@@ -4,6 +4,7 @@
 // @version      1.5.0
 // @description  Compact Cockpit Audio Control Panel (ACP) & Cabin PA Interphone with 17 Chronological Studio Neural Announcements (Single Woman Voice), Seatbelt Chime & Fuselage Reverb for GeoFS. Press / to toggle.
 // @author       ismailovisroilzhon-aloliz
+// @license      MIT
 // @match        https://www.geo-fs.com/geofs.php*
 // @match        https://geo-fs.com/geofs.php*
 // @match        https://beta.geo-fs.com/geofs.php*
