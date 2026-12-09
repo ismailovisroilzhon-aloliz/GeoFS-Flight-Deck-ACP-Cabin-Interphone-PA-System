@@ -4,7 +4,7 @@
 
 **A realistic cockpit pedestal Audio Control Panel (ACP-2) and Cabin Public Address (PA) Interphone userscript for GeoFS (Live & 4.0 Beta).**
 
-[![Version](https://img.shields.io/badge/version-1.4.0-3fb950?style=for-the-badge)](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.4.0.user.js)
+[![Version](https://img.shields.io/badge/version-1.4.0-3fb950?style=for-the-badge)](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.5.0.user.js)
 [![GeoFS](https://img.shields.io/badge/GeoFS-Live%20%26%204.0%20Beta-388bfd?style=for-the-badge)](https://www.geo-fs.com/geofs.php)
 [![Zero Extra Downloads](https://img.shields.io/badge/Audio-Streamed%20Automatically-f59e0b?style=for-the-badge)](#1-click-installation)
 
