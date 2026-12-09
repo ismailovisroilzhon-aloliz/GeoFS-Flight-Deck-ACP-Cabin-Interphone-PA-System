@@ -79,7 +79,7 @@ You do **not** need to download any `.mp3` files manually—everything streams a
    * Chrome / Edge / Brave / Opera: **[Tampermonkey](https://www.tampermonkey.net/)**
    * Firefox: **[Tampermonkey for Firefox](https://addons.mozilla.org/firefox/addon/tampermonkey/)**
 2. **Install the Script:**
-   * Click **[👉 Install GeoFS Flight Deck ACP v1.4.0](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.4.0.user.js)**.
+   * Click **[👉 Install GeoFS Flight Deck ACP v1.5.0](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.5.0.user.js)**.
    * Tampermonkey will open an installation screen—click **Install**.
 3. **Launch GeoFS:**
    * Open **[GeoFS Live](https://www.geo-fs.com/geofs.php)** or **[GeoFS 4.0 Beta](https://beta.geo-fs.com/geofs.php)**.
