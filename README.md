@@ -10,7 +10,7 @@
 
 <br>
 
-### [👉 CLICK HERE TO INSTALL USERSCRIPT (v1.4.0)](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.4.0.user.js)
+### [👉 CLICK HERE TO INSTALL USERSCRIPT (v1.5.0)](https://raw.githubusercontent.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System/main/geofs-cockpit-acp-pa-v1.5.0.user.js)
 *(Requires Tampermonkey — no extra audio downloads needed!)*
 
 </div>
