@@ -68,8 +68,7 @@
 +-------------------------------------------------------------------+
 ```
 
-> **💡 Tip:** You can replace this diagram with a real in-game screenshot anytime by uploading a screenshot (e.g., `preview.png`) to your repository and adding `![ACP-2 Preview](preview.png)`.
-
+![ACP-2 Preview](preview.png)
 ---
 
 ## 🚀 1-Click Installation
