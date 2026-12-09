@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         GeoFS Flight Deck ACP — Cabin Interphone & PA System
 // @namespace    https://github.com/ismailovisroilzhon-aloliz/GeoFS-Flight-Deck-ACP-Cabin-Interphone-PA-System
-// @version      1.4.0
-// @description  Compact Cockpit Audio Control Panel (ACP) & Cabin PA Interphone with 17 Studio Neural Announcements, Seatbelt Sign Chime, Go-Around Auto-Detect & Fuselage Reverb for GeoFS. Press / to toggle.
+// @version      1.5.0
+// @description  Compact Cockpit Audio Control Panel (ACP) & Cabin PA Interphone with 17 Chronological Studio Neural Announcements (Single Woman Voice), Seatbelt Chime & Fuselage Reverb for GeoFS. Press / to toggle.
 // @author       ismailovisroilzhon-aloliz
 // @match        https://www.geo-fs.com/geofs.php*
 // @match        https://geo-fs.com/geofs.php*
@@ -28,145 +28,128 @@
         pttClickEnabled: true,
         autoTriggersEnabled: true,
         seatbeltSignOn: true,
-        customRole: "CAPT",
         masterVolume: 0.90,
         toggleKey: "/"
     };
 
+    // Ordered strictly in real-world chronological flight execution order
     const ANNOUNCEMENTS = [
         {
             id: "boarding",
             code: "BRD",
-            label: "BOARDING",
-            role: "CREW",
+            label: "1. BOARDING",
             file: "01_boarding.mp3",
             text: "Ladies and gentlemen, welcome aboard. Please place your carry-on luggage in the overhead bins or beneath the seat in front of you, and fasten your seatbelts securely."
         },
         {
             id: "doors_closed",
             code: "ARM",
-            label: "DOORS ARM",
-            role: "CREW",
+            label: "2. DOORS ARM",
             file: "02_doors_closed.mp3",
             text: "Boarding is now complete. Cabin crew, please arm all doors and cross-check."
         },
         {
-            id: "ground_delay",
-            code: "DLY",
-            label: "ATC DELAY",
-            role: "CAPT",
-            file: "14_ground_delay.mp3",
-            text: "Ladies and gentlemen, from the flight deck, air traffic control has placed us in a brief ground hold due to airspace congestion. We expect to be underway shortly, and we thank you for your patience."
-        },
-        {
-            id: "taxi_out",
-            code: "TXO",
-            label: "TAXI OUT",
-            role: "CAPT",
-            file: "12_taxi_out.mp3",
-            text: "Ladies and gentlemen, from the flight deck, we have been cleared for pushback and taxi to the active runway. Please ensure your seatbelts are securely fastened and all carry-on items are stowed."
-        },
-        {
             id: "safety_brief",
             code: "SAF",
-            label: "SAFETY",
-            role: "CREW",
+            label: "3. SAFETY BRIEF",
             file: "03_safety_brief.mp3",
             text: "Ladies and gentlemen, please direct your attention to the cabin crew as we demonstrate the safety features of this aircraft. Fasten your seatbelt by inserting the metal tip into the buckle, and tighten by pulling the strap. In the event of a loss of cabin pressure, oxygen masks will drop automatically from the panel above you. Pull a mask firmly toward you, place it over your nose and mouth, and breathe normally before assisting others."
         },
         {
+            id: "taxi_out",
+            code: "TXO",
+            label: "4. TAXI OUT",
+            file: "12_taxi_out.mp3",
+            text: "Ladies and gentlemen, we have been cleared for pushback and taxi to the active runway. Please ensure your seatbelts are securely fastened and all carry-on items are stowed."
+        },
+        {
+            id: "ground_delay",
+            code: "DLY",
+            label: "5. ATC DELAY",
+            file: "14_ground_delay.mp3",
+            text: "Ladies and gentlemen, air traffic control has placed us in a brief ground hold due to airspace congestion. We expect to be underway shortly, and we thank you for your patience."
+        },
+        {
             id: "takeoff_prep",
             code: "T/O",
-            label: "TAKEOFF",
-            role: "CREW",
+            label: "6. TAKEOFF",
             file: "04_takeoff_prep.mp3",
             text: "Cabin crew, please be seated for takeoff. Ladies and gentlemen, please ensure your seatbelts are fastened, seatbacks are upright, and tray tables are stowed."
         },
         {
             id: "climb_10k",
             code: "10K",
-            label: "10,000 FT",
-            role: "CREW",
+            label: "7. 10,000 FT",
             file: "05_climb_10k.mp3",
             text: "Ladies and gentlemen, we have passed ten thousand feet. Approved portable electronic devices may now be used in airplane mode."
         },
         {
+            id: "cruise_service",
+            code: "CRZ",
+            label: "8. CRUISE",
+            file: "06_cruise_service.mp3",
+            text: "Ladies and gentlemen, we have leveled off at our cruising altitude. Our cabin crew will shortly begin complimentary beverage and snack service. While seated, please keep your seatbelt fastened in case of unexpected turbulence."
+        },
+        {
             id: "seatbelt_off",
             code: "SBT",
-            label: "BELTS OFF",
-            role: "CREW",
+            label: "9. BELTS OFF",
             file: "16_seatbelt_off.mp3",
             text: "Ladies and gentlemen, the captain has turned off the fasten seatbelt sign. However, for your safety, we recommend keeping your seatbelt fastened whenever you are seated."
         },
         {
-            id: "cruise_service",
-            code: "CRZ",
-            label: "CRUISE",
-            role: "CAPT",
-            file: "06_cruise_service.mp3",
-            text: "Ladies and gentlemen, from the flight deck, we have leveled off at our cruising altitude. Our cabin crew will shortly begin complimentary beverage and snack service. While seated, please keep your seatbelt fastened in case of unexpected turbulence."
-        },
-        {
             id: "turbulence",
             code: "TRB",
-            label: "TURB ALERT",
-            role: "CREW",
+            label: "10. TURBULENCE",
             file: "07_turbulence.mp3",
             text: "Ladies and gentlemen, the captain has illuminated the fasten seatbelt sign due to air turbulence. Please return to your seats immediately and fasten your seatbelts securely. Cabin crew, please be seated."
         },
         {
-            id: "holding_pattern",
-            code: "HLD",
-            label: "HOLDING",
-            role: "CAPT",
-            file: "15_holding_pattern.mp3",
-            text: "Ladies and gentlemen, from the flight deck, due to heavy arrival traffic at our destination, air traffic control has placed us in a brief holding pattern. We expect to begin our final approach shortly."
-        },
-        {
             id: "top_of_descent",
             code: "TOD",
-            label: "DESCENT",
-            role: "CAPT",
+            label: "11. DESCENT",
             file: "08_top_of_descent.mp3",
-            text: "Ladies and gentlemen, from the flight deck, we have begun our initial descent toward our destination. Please return to your seats, fasten your seatbelts, and ensure all tray tables and carry-on items are stowed."
+            text: "Ladies and gentlemen, we have begun our initial descent toward our destination. Please return to your seats, fasten your seatbelts, and ensure all tray tables and carry-on items are stowed."
+        },
+        {
+            id: "holding_pattern",
+            code: "HLD",
+            label: "12. HOLDING",
+            file: "15_holding_pattern.mp3",
+            text: "Ladies and gentlemen, due to heavy arrival traffic at our destination, air traffic control has placed us in a brief holding pattern. We expect to begin our final approach shortly."
         },
         {
             id: "approach_final",
             code: "LND",
-            label: "APPROACH",
-            role: "CREW",
+            label: "13. APPROACH",
             file: "09_approach_final.mp3",
             text: "Cabin crew, please prepare the cabin and take your seats for landing."
         },
         {
             id: "go_around",
             code: "G/A",
-            label: "GO-AROUND",
-            role: "CAPT",
+            label: "14. GO-AROUND",
             file: "17_go_around.mp3",
-            text: "Ladies and gentlemen, from the flight deck, we have initiated a standard go-around maneuver to maintain safe spacing. Please remain seated with your seatbelts fastened while we circle back for our landing."
+            text: "Ladies and gentlemen, we have initiated a standard go-around maneuver to maintain safe spacing. Please remain seated with your seatbelts fastened while we circle back for our landing."
         },
         {
             id: "landing_welcome",
             code: "TDN",
-            label: "TOUCHDOWN",
-            role: "CREW",
+            label: "15. TOUCHDOWN",
             file: "10_landing_welcome.mp3",
             text: "Ladies and gentlemen, welcome to your destination. For your safety, please remain seated with your seatbelt securely fastened until the aircraft comes to a complete stop at the gate and the fasten seatbelt sign has been turned off."
         },
         {
             id: "taxi_in",
             code: "TXI",
-            label: "TAXI IN",
-            role: "CAPT",
+            label: "16. TAXI IN",
             file: "13_taxi_in.mp3",
             text: "Ladies and gentlemen, we are now taxiing to the terminal gate. Please remain seated with your seatbelts fastened and keep the aisles clear until the aircraft has parked and the seatbelt sign is switched off."
         },
         {
             id: "disarm_doors",
             code: "DSM",
-            label: "DISARM",
-            role: "CREW",
+            label: "17. DISARM",
             file: "11_disarm_doors.mp3",
             text: "Cabin crew, please disarm all doors and cross-check. Ladies and gentlemen, thank you for flying with us today, and we wish you a pleasant onward journey."
         }
@@ -370,18 +353,19 @@
         await playSynthChime();
     }
 
-    function speakBrowserFallback(text, role = "CREW") {
+    function speakWomanFallback(text) {
         return new Promise((resolve) => {
             if (!("speechSynthesis" in window)) return resolve();
             window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(text);
             const voices = window.speechSynthesis.getVoices();
-            const preferred =
-                role === "CAPT"
-                    ? voices.find((v) => /Andrew|Guy|Daniel|Brian|David|Male/i.test(v.name) && /en/i.test(v.lang))
-                    : voices.find((v) => /Sonia|Aria|Libby|Hazel|Jenny|Female/i.test(v.name) && /en/i.test(v.lang));
-            const fallbackVoice = preferred || voices.find((v) => /en-GB|en-US/i.test(v.lang)) || voices[0];
-            if (fallbackVoice) utter.voice = fallbackVoice;
+            const womanVoice =
+                voices.find((v) => /Sonia|Libby|Hazel|Aria|Jenny|Zira|Susan|Female/i.test(v.name) && /en/i.test(v.lang)) ||
+                voices.find((v) => /en-GB/i.test(v.lang)) ||
+                voices.find((v) => /en-US/i.test(v.lang)) ||
+                voices[0];
+            if (womanVoice) utter.voice = womanVoice;
+            utter.pitch = 1.05;
             utter.rate = 0.95;
             utter.volume = SETTINGS.masterVolume;
             utter.onend = () => resolve();
@@ -408,7 +392,7 @@
     async function broadcastAnnouncement(item) {
         stopAllAudio();
         isTransmitting = true;
-        updateStatusDisplay(`TX ${item.role}: ${item.label}`, true);
+        updateStatusDisplay(`TX PA: ${item.label}`, true);
 
         playPttClick(true);
         await new Promise((r) => setTimeout(r, 90));
@@ -423,7 +407,7 @@
         }
 
         if (!played) {
-            await speakBrowserFallback(item.text, item.role);
+            await speakWomanFallback(item.text);
         }
 
         playPttClick(false);
@@ -432,7 +416,7 @@
     }
 
     // =========================================================================
-    // AUTOMATED FLIGHT PHASE TELEMETRY MONITOR (10 AUTO TRIGGERS)
+    // AUTOMATED FLIGHT PHASE TELEMETRY MONITOR (CHRONOLOGICAL EXECUTION)
     // =========================================================================
     const triggeredPhases = new Set();
     let hasBeenAirborne = false;
@@ -475,7 +459,7 @@
             hasBeenAirborne = true;
         }
 
-        // 1. Taxi Out
+        // 4. Taxi Out
         if (onGround && !hasBeenAirborne && kts >= 4 && kts <= 28 && throttle > 0.08 && throttle <= 0.65 && !triggeredPhases.has("taxi_out")) {
             triggeredPhases.add("taxi_out");
             highlightKorry("taxi_out");
@@ -483,7 +467,7 @@
             return;
         }
 
-        // 2. Takeoff Prep
+        // 6. Takeoff Prep
         if (onGround && throttle > 0.72 && kts > 30 && kts < 95 && !hasBeenAirborne && !triggeredPhases.has("takeoff_prep")) {
             triggeredPhases.add("takeoff_prep");
             highlightKorry("takeoff_prep");
@@ -491,7 +475,7 @@
             return;
         }
 
-        // 3. 10,000 ft Climb
+        // 7. 10,000 ft Climb
         if (!onGround && altFt >= 10000 && vsFpm > 300 && !triggeredPhases.has("climb_10k")) {
             triggeredPhases.add("climb_10k");
             highlightKorry("climb_10k");
@@ -499,7 +483,7 @@
             return;
         }
 
-        // 4. Cruise Service + Seatbelt Sign Off
+        // 8. Cruise Service + Seatbelt Sign Off
         if (!onGround && altFt >= 18000 && Math.abs(vsFpm) < 350 && !triggeredPhases.has("cruise_service")) {
             triggeredPhases.add("cruise_service");
             reachedCruise = true;
@@ -511,7 +495,7 @@
 
         const now = Date.now();
 
-        // 5. Turbulence Alert + Seatbelt Sign On
+        // 10. Turbulence Alert + Seatbelt Sign On
         if (!onGround && altFt > 4000 && Math.abs(vsFpm) > 2800 && now - lastTurbAlert > 180000) {
             lastTurbAlert = now;
             setSeatbeltState(true, false);
@@ -520,7 +504,7 @@
             return;
         }
 
-        // 6. Top of Descent + Seatbelt Sign On
+        // 11. Top of Descent + Seatbelt Sign On
         if (!onGround && reachedCruise && vsFpm < -650 && altFt < 22000 && !triggeredPhases.has("top_of_descent")) {
             triggeredPhases.add("top_of_descent");
             setSeatbeltState(true, false);
@@ -529,7 +513,7 @@
             return;
         }
 
-        // 7. Final Approach
+        // 13. Final Approach
         if (!onGround && hasBeenAirborne && altFt < 2600 && vsFpm < -150 && !triggeredPhases.has("approach_final")) {
             triggeredPhases.add("approach_final");
             highlightKorry("approach_final");
@@ -537,7 +521,7 @@
             return;
         }
 
-        // 8. Go-Around / Missed Approach (rapid climb & high power after approach started)
+        // 14. Go-Around / Missed Approach
         if (!onGround && triggeredPhases.has("approach_final") && !triggeredPhases.has("landing_welcome") && altFt < 2200 && vsFpm > 900 && throttle > 0.85 && now - lastGoAroundAlert > 90000) {
             lastGoAroundAlert = now;
             triggeredPhases.delete("approach_final");
@@ -546,7 +530,7 @@
             return;
         }
 
-        // 9. Touchdown Welcome
+        // 15. Touchdown Welcome
         if (onGround && hasBeenAirborne && kts < 65 && !triggeredPhases.has("landing_welcome")) {
             triggeredPhases.add("landing_welcome");
             highlightKorry("landing_welcome");
@@ -554,7 +538,7 @@
             return;
         }
 
-        // 10. Taxi In
+        // 16. Taxi In
         if (onGround && triggeredPhases.has("landing_welcome") && kts >= 4 && kts <= 22 && !triggeredPhases.has("taxi_in")) {
             triggeredPhases.add("taxi_in");
             highlightKorry("taxi_in");
@@ -562,7 +546,7 @@
             return;
         }
 
-        // 11. Gate Arrival / Disarm Doors + Seatbelt Sign Off
+        // 17. Gate Arrival / Disarm Doors + Seatbelt Sign Off
         if (onGround && triggeredPhases.has("landing_welcome") && kts < 3 && throttle < 0.05 && !triggeredPhases.has("disarm_doors")) {
             triggeredPhases.add("disarm_doors");
             setSeatbeltState(false, false);
@@ -758,18 +742,17 @@
                 border-radius: 1px;
                 background: #30363d;
             }
-            .acp-korry[data-role="CREW"].triggered .acp-korry-bar {
+            .acp-korry.triggered .acp-korry-bar {
                 background: #39d0d8;
                 box-shadow: 0 0 6px #39d0d8;
-            }
-            .acp-korry[data-role="CAPT"].triggered .acp-korry-bar {
-                background: #f59e0b;
-                box-shadow: 0 0 6px #f59e0b;
             }
             .acp-korry-sub {
                 font-size: 8px;
                 color: #8b949e;
-                letter-spacing: 0.3px;
+                letter-spacing: 0.2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
             .acp-handset {
                 display: flex;
@@ -796,11 +779,9 @@
                 font-family: inherit;
                 font-size: 9.5px;
                 font-weight: 700;
-                padding: 4px 6px;
+                padding: 4px 7px;
                 cursor: pointer;
             }
-            .acp-btn.role { color: #f59e0b; border-color: #7c5818; }
-            .acp-btn.role.crew { color: #39d0d8; border-color: #1f6feb; }
             .acp-btn.ptt { background: #1f3a29; border-color: #2ea043; color: #56d364; }
             .acp-btn.cut { background: #3b1d20; border-color: #da3633; color: #f85149; }
             .acp-footer {
@@ -843,8 +824,7 @@
             </div>
             <div class="acp-grid" id="acp-korry-grid"></div>
             <div class="acp-handset">
-                <button class="acp-btn role" id="acp-role-btn" title="Toggle Handset Voice">CAPT</button>
-                <input class="acp-input" id="acp-custom-text" type="text" placeholder="Custom PA message..." />
+                <input class="acp-input" id="acp-custom-text" type="text" placeholder="Custom cabin PA message..." />
                 <button class="acp-btn ptt" id="acp-ptt-btn">PTT</button>
                 <button class="acp-btn cut" id="acp-cut-btn">CUT</button>
             </div>
@@ -865,7 +845,6 @@
             const btn = document.createElement("button");
             btn.className = "acp-korry";
             btn.dataset.id = item.id;
-            btn.dataset.role = item.role;
             btn.innerHTML = `
                 <div class="acp-korry-top">
                     <span>${item.code}</span>
@@ -926,13 +905,6 @@
             resetFlightState();
         });
 
-        const roleBtn = document.getElementById("acp-role-btn");
-        roleBtn.addEventListener("click", () => {
-            SETTINGS.customRole = SETTINGS.customRole === "CAPT" ? "CREW" : "CAPT";
-            roleBtn.textContent = SETTINGS.customRole;
-            roleBtn.classList.toggle("crew", SETTINGS.customRole === "CREW");
-        });
-
         const customInput = document.getElementById("acp-custom-text");
         const sendCustom = () => {
             const text = customInput.value.trim();
@@ -940,8 +912,7 @@
             broadcastAnnouncement({
                 id: "custom",
                 code: "PA",
-                label: "HANDSET PA",
-                role: SETTINGS.customRole,
+                label: "CUSTOM PA",
                 file: null,
                 text
             });
