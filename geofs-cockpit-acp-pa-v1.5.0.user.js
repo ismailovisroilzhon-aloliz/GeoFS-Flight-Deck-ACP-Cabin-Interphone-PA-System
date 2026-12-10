@@ -573,10 +573,14 @@
         if (btn) btn.classList.add("triggered");
     }
 
-    function setPanelVisibility(visible) {
+        function setPanelVisibility(visible) {
         panelVisible = Boolean(visible);
-        if (!panelRootEl) return;
-        panelRootEl.style.display = panelVisible ? "block" : "none";
+        const el = document.getElementById("geofs-acp2-panel") || panelRootEl;
+        if (!el) return;
+        el.style.setProperty("display", panelVisible ? "block" : "none", "important");
+        if (!panelVisible && document.activeElement && document.activeElement.blur) {
+            document.activeElement.blur();
+        }
     }
 
     function buildCockpitPanel() {
@@ -953,18 +957,24 @@
         });
         window.addEventListener("mouseup", () => { dragging = false; });
     }
+        // Global '/' hotkey listener on document capture phase (fires before other addons)
+    document.addEventListener("keydown", (e) => {
+        const active = document.activeElement;
+        const isTyping = active && (
+            active.tagName === "INPUT" ||
+            active.tagName === "TEXTAREA" ||
+            active.isContentEditable
+        );
+        if (isTyping) return;
 
-    // Global '/' hotkey listener (ignores typing inside chat/inputs)
-    window.addEventListener("keydown", (e) => {
-        const tag = (e.target && e.target.tagName) || "";
-        if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
-        if (e.key === SETTINGS.toggleKey) {
+        if (e.key === SETTINGS.toggleKey || e.code === "Slash") {
             e.preventDefault();
-            e.stopPropagation();
+            e.stopImmediatePropagation();
             buildCockpitPanel();
             setPanelVisibility(!panelVisible);
         }
     }, true);
+
 
     setTimeout(() => {
         buildCockpitPanel();
